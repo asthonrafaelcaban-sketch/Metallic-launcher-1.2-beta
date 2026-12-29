@@ -1,1 +1,24 @@
+name: Build Metallic Launcher
+on: workflow_dispatch
 
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ZalithLauncher/ZalithLauncher2
+          path: zl
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: python3 patch.py
+      - run: chmod +x gradlew && ./gradlew :ZalithLauncher:assembleDebug
+        working-directory: zl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MetallicLauncher-apk
+          path: zl/ZalithLauncher/build/outputs/apk/**/*.apk
